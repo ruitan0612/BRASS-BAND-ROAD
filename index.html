@@ -39,7 +39,19 @@
 <div class="tool"><div class="num">PRACTICE TIMER</div><h3>練習タイマー</h3><div class="big" id="timerValue">05:00</div><div class="tool-row"><input id="minutes" type="number" min="1" max="180" value="5" style="width:90px"><span>分</span><button id="timerStart">開始</button><button class="secondary" id="timerReset">リセット</button></div><p class="sub">集中したい時間を設定して使おう。</p></div>
 </div><div class="notice" style="margin-top:16px">メトロノームはこのページを開いている間だけ動作します。音量に注意して使用してください。</div></div></section>
 </main>
-<div class="modal" id="pieceModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button class="modal-close" id="modalClose" aria-label="閉じる">閉じる ×</button><div class="num">BRASS BAND ROAD / MUSIC LIBRARY</div><h3 id="modalTitle"></h3><div id="modalAuthor" style="color:var(--silver)"></div><div class="player-placeholder"><strong style="color:var(--white)">音源準備中</strong><p style="margin:6px 0 0">この曲の再生音源は、現在準備中です。公開できる音源が用意でき次第、ここから再生できるようにします。</p></div></div></div>\n<footer class="footer"><div class="wrap"><strong>BRASS BAND ROAD</strong><br>吹奏楽の情報を、ここから。<br>掲載情報は各公式サイトをご確認ください。</div></footer>
+<div class="modal" id="pieceModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button class="modal-close" id="modalClose" aria-label="閉じる">閉じる ×</button><div class="num">BRASS BAND ROAD / MUSIC LIBRARY</div><h3 id="modalTitle"></h3><div id="modalAuthor" style="color:var(--silver)"></div><div class="player-placeholder"><strong style="color:var(--white)">音源準備中</strong><p style="margin:6px 0 0">この曲の再生音源は、現在準備中です。公開できる音源が用意でき次第、ここから再生できるようにします。</p></div></div></div>\n<footer class="footer"><div class="wrap" style="padding:10px 0 4px">
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+<div aria-hidden="true" style="width:48px;height:48px;border:1px solid var(--gold);border-radius:6px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:1.25rem;letter-spacing:-.08em;background:linear-gradient(145deg,#29251c,#151619)">BBR</div>
+<div><strong style="font-size:1.08rem;letter-spacing:.12em">BRASS BAND ROAD</strong><div style="font-size:.62rem;letter-spacing:.18em;color:var(--silver)">THE WIND MUSIC INFORMATION PORTAL</div></div>
+</div>
+<div style="border-top:1px solid var(--line);padding-top:16px;display:grid;gap:7px">
+<div style="color:var(--silver);font-weight:700">運営情報</div>
+<div>TeamAsahiBRASS共同会社</div>
+<div style="color:var(--gold)">定期更新</div>
+<div style="margin-top:8px;font-size:.72rem">© 2026 BRASS BAND ROAD. All Rights Reserved.</div>
+<div style="font-size:.72rem">掲載情報は各公式サイトをご確認ください。</div>
+</div>
+</div></footer>
 <script>
 const pieceModal=document.getElementById('pieceModal');document.querySelectorAll('.piece-open').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('modalTitle').textContent=btn.dataset.title;document.getElementById('modalAuthor').textContent='作者：'+btn.dataset.author;pieceModal.hidden=false;document.getElementById('modalClose').focus()}));function closePieceModal(){pieceModal.hidden=true}document.getElementById('modalClose').addEventListener('click',closePieceModal);pieceModal.addEventListener('click',e=>{if(e.target===pieceModal)closePieceModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pieceModal.hidden)closePieceModal()});
 const bpm=document.getElementById('bpm'), bpmValue=document.getElementById('bpmValue');let metro=null,beat=0,audio=null;
