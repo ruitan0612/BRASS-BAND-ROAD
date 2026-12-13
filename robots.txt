@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ruitan0612.github.io/BRASS-BAND-ROAD/sitemap.xml
